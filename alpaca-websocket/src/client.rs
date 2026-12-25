@@ -28,6 +28,7 @@ static CRYPTO_PROVIDER_INIT: Once = Once::new();
 /// This must be called before any TLS connections are made.
 fn init_crypto_provider() {
     CRYPTO_PROVIDER_INIT.call_once(|| {
+        #[allow(deprecated)]
         let _ = rustls::crypto::ring::default_provider().install_default();
     });
 }
