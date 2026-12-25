@@ -106,7 +106,7 @@ jobs:
       - name: Generate coverage
         run: cargo tarpaulin --engine llvm --all-features --workspace --out Xml
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v6
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: cobertura.xml
